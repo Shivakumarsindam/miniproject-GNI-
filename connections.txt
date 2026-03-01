@@ -1,0 +1,88 @@
+┌──────────────────────────────────────────────────────────┐
+│                  COMPONENT CONNECTIONS                    │
+└──────────────────────────────────────────────────────────┘
+
+1️⃣ RFID RC522 MODULE → ESP32
+═══════════════════════════════════════
+RC522 Pin    Wire Color    ESP32 Pin
+─────────────────────────────────────
+SDA          Blue          D5 (GPIO 5)
+SCK          Yellow        D18 (GPIO 18)
+MOSI         Green         D23 (GPIO 23)
+MISO         Orange        D19 (GPIO 19)
+IRQ          -             Not connected
+GND          Black         GND
+RST          White         D22 (GPIO 22)
+3.3V         Red           3V3 ⚠️ NOT 5V!
+═══════════════════════════════════════
+
+
+2️⃣ LCD 16×2 I2C → ESP32 + External Power
+═══════════════════════════════════════
+LCD Pin      Wire Color    Connection
+─────────────────────────────────────
+VCC          Red           5V (External Power)
+GND          Black         GND (Common Ground)
+SDA          Green         D21 (GPIO 21)
+SCL          Yellow        D22 (GPIO 22)
+═══════════════════════════════════════
+
+
+3️⃣ KEYPAD 4×4 MATRIX → ESP32
+═══════════════════════════════════════
+Keypad Pin   Function      ESP32 Pin
+─────────────────────────────────────
+Pin 1        Row 1         D13 (GPIO 13)
+Pin 2        Row 2         D12 (GPIO 12)
+Pin 3        Row 3         D14 (GPIO 14)
+Pin 4        Row 4         D27 (GPIO 27)
+Pin 5        Column 1      D26 (GPIO 26)
+Pin 6        Column 2      D25 (GPIO 25)
+Pin 7        Column 3      D33 (GPIO 33)
+Pin 8        Column 4      D32 (GPIO 32)
+═══════════════════════════════════════
+
+Keypad Layout:
+┌───┬───┬───┬───┐
+│ 1 │ 2 │ 3 │ A │ ← R1 (D13)
+├───┼───┼───┼───┤
+│ 4 │ 5 │ 6 │ B │ ← R2 (D12)
+├───┼───┼───┼───┤
+│ 7 │ 8 │ 9 │ C │ ← R3 (D14)
+├───┼───┼───┼───┤
+│ * │ 0 │ # │ D │ ← R4 (D27)
+└───┴───┴───┴───┘
+  ↑   ↑   ↑   ↑
+ C1  C2  C3  C4
+(D26)(D25)(D33)(D32)
+
+
+4️⃣ FLOW SENSOR YF-S201 → ESP32 + External Power
+═══════════════════════════════════════
+Sensor Pin   Wire Color    Connection
+─────────────────────────────────────
+Red (VCC)    Red           5V (External Power)
+Black (GND)  Black         GND (Common Ground)
+Yellow (SIG) Yellow        D34 (GPIO 34)
+═══════════════════════════════════════
+
+
+5️⃣ RELAY MODULE → ESP32 + External Power
+═══════════════════════════════════════
+Relay Pin    Wire Color    Connection
+─────────────────────────────────────
+VCC          Red           5V (External Power)
+GND          Black         GND (Common Ground)
+IN (Signal)  Orange        D15 (GPIO 15)
+═══════════════════════════════════════
+
+
+6️⃣ PUMP CONNECTION VIA RELAY
+═══════════════════════════════════════
+Relay Terminal    Connection
+─────────────────────────────────────
+COM (Common)      12V Power Supply (+)
+NO (Normally Open) Pump (+)
+NC (Not used)     -
+Pump (-)          12V Power Supply (-)
+═══════════════════════════════════════

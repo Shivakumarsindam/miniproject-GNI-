@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Fuel Pump - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1 style="text-align: center; color: #541212;">FUEL PUMP AUTOMATION</h1><br>
+            <h2>Admin Dashboard</h2><br>
+            <p>Manage users, recharge wallets, and view transactions</p>
+        </header>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <button class="btn" onclick="showPage('home')">🏠 Dashboard</button>
+            <button class="btn" onclick="showPage('users')">👥 Users</button>
+            <button class="btn" onclick="showPage('add-user')">➕ Add User</button>
+            <button class="btn" onclick="showPage('recharge')">💰 Recharge</button>
+            <button class="btn" onclick="showPage('transactions')">📊 Transactions</button>
+        </div>
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="content-box">
+                <h2>System Statistics</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <p>Total Users</p>
+                        <h3 id="totalUsers">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Balance</p>
+                        <h3 id="totalBalance">₹0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Transactions</p>
+                        <h3 id="totalTransactions">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USERS PAGE -->
+        <div id="users" class="page">
+            <div class="content-box">
+                <h2>Registered Users</h2>
+                <div id="usersLoading" class="loading">Loading users...</div>
+                <table id="usersTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>RFID UID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Balance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ADD USER PAGE -->
+        <div id="add-user" class="page">
+            <div class="content-box">
+                <h2>Add New RFID Card</h2>
+                <div id="addUserAlert" class="alert"></div>
+                <form id="addUserForm">
+                    <input type="text" id="newRfidUid" placeholder="RFID UID (e.g., A1B2C3D4)" required>
+                    <input type="text" id="newName" placeholder="User Name" required>
+                    <input type="tel" id="newPhone" placeholder="Phone Number" required>
+                    <input type="number" id="newBalance" placeholder="Initial Balance (₹)" step="0.01" required>
+                    <button type="submit" class="submit-btn">Add User</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- RECHARGE PAGE -->
+        <div id="recharge" class="page">
+            <div class="content-box">
+                <h2>Recharge Wallet</h2>
+                <div id="rechargeAlert" class="alert"></div>
+                <form id="rechargeForm">
+                    <select id="rechargeUid" required>
+                        <option value="">Select User</option>
+                    </select>
+                    <input type="number" id="rechargeAmount" placeholder="Amount to Add (₹)" step="0.01" required>
+                    <button type="submit" class="submit-btn">Recharge</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- TRANSACTIONS PAGE -->
+        <div id="transactions" class="page">
+            <div class="content-box">
+                <h2>Transaction History</h2>
+                <div id="transactionsLoading" class="loading">Loading transactions...</div>
+                <table id="transactionsTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>RFID UID</th>
+                            <th>Fuel (L)</th>
+                            <th>Cost (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    
+</body>
+
+</html>
